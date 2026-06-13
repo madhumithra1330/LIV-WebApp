@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d631b">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics - LIV AgriTech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Hanken+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffd9e2",
+                    "surface": "#f7fbf0",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#88d982",
+                    "primary-container": "#2e7d32",
+                    "tertiary": "#923357",
+                    "secondary-fixed": "#cee5ff",
+                    "tertiary-fixed-dim": "#ffb1c7",
+                    "alert-warning": "#F57C00",
+                    "surface-background": "#F8FAF9",
+                    "on-tertiary-fixed": "#3f001c",
+                    "surface-container": "#ebefe5",
+                    "on-secondary-fixed-variant": "#004a75",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#2d322b",
+                    "alert-critical": "#D32F2F",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#40493d",
+                    "surface-container-highest": "#e0e4da",
+                    "on-background": "#181d17",
+                    "secondary": "#00639a",
+                    "primary": "#0d631b",
+                    "on-primary-container": "#cbffc2",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#002204",
+                    "surface-tint": "#1b6d24",
+                    "earth-dark": "#1B3022",
+                    "on-tertiary-container": "#ffedf0",
+                    "secondary-container": "#51b2fe",
+                    "primary-fixed": "#a3f69c",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e5eadf",
+                    "on-secondary-container": "#00436a",
+                    "on-primary-fixed-variant": "#005312",
+                    "surface-bright": "#f7fbf0",
+                    "on-tertiary-fixed-variant": "#7f2448",
+                    "primary-fixed-dim": "#88d982",
+                    "surface-variant": "#e0e4da",
+                    "background": "#f7fbf0",
+                    "surface-container-low": "#f1f5eb",
+                    "on-surface": "#181d17",
+                    "inverse-on-surface": "#eef2e8",
+                    "outline": "#707a6c",
+                    "on-secondary-fixed": "#001d32",
+                    "tertiary-container": "#b14b6f",
+                    "sky-blue": "#03A9F4",
+                    "outline-variant": "#bfcaba",
+                    "leaf-green": "#76B82A",
+                    "secondary-fixed-dim": "#96ccff",
+                    "surface-dim": "#d7dbd2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "container-margin": "16px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "gutter": "12px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Manrope"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "title-md": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAF9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(13, 99, 27, 0.1) 0%, rgba(13, 99, 27, 0) 100%);
+        }
+        .shadow-soft {
+            shadow-[0px_4px_20px_rgba(0,40,0,0.05)];
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-on-background">
+<!-- Top AppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface dark:bg-on-background">
+<div class="flex justify-between items-center px-container-margin py-md w-full max-w-[768px] mx-auto">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional portrait of a modern agronomist wearing a clean linen shirt, looking confidently into the camera. The background is a blurred high-tech vertical farm with lush green crops and soft, diffused sunlight. The aesthetic is clean, professional, and suggests technical expertise in precision agriculture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKEob-EmE417iCDwFe2YRFG2cG_a9IcADFb6XHARyScM5vh_bOjaoK7_leTHtVeXf5kwnuc9S4jxwWLocYZWesYRWKLKQDW_hSDWSCwBM1zFCYMpNSsmSXqQK7IMhUS9HmU1NWgTezpUbccW9SjzOxaQi31Zn2yiQ9L0ItKNJmxOWoa-4VKYSETLnxwoFNAyHdhk3H8cxf-Ywz8uWI4hO88zyUEir9ZSEzmP7RA-zf70uQOpRcklG8W14l8L3S8u009jmQ-JIzhu8"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">LIV AgriTech</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary text-2xl">sensors</span>
+</div>
+</div>
+</header>
+<main class="max-w-[768px] mx-auto px-container-margin pb-32 pt-4">
+<!-- Header & Toggle Section -->
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h2 class="font-title-md text-title-md text-on-background">Performance Analytics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time data synchronization</p>
+</div>
+<!-- Weekly/Monthly Toggle -->
+<div class="flex bg-surface-container rounded-full p-1 border border-outline-variant">
+<button class="px-4 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-primary shadow-sm transition-all duration-200">Weekly</button>
+<button class="px-4 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-variant/30 transition-all duration-200">Monthly</button>
+</div>
+</div>
+<!-- Bento Grid: Key Metrics -->
+<div class="grid grid-cols-2 gap-md mb-lg">
+<!-- Efficiency Card -->
+<div class="col-span-1 bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border border-surface-container">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-leaf-green text-xl">energy_savings_leaf</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Efficiency</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">15%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Saved</span>
+</div>
+<div class="mt-2 h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-leaf-green rounded-full" style="width: 15%"></div>
+</div>
+</div>
+<!-- Yield Projection Card -->
+<div class="col-span-1 bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border border-surface-container">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-xl">trending_up</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Yield Projection</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">+8%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Forecast</span>
+</div>
+<div class="mt-2 flex gap-1">
+<div class="h-1 w-full bg-secondary-container opacity-30 rounded-full"></div>
+<div class="h-1 w-full bg-secondary-container opacity-60 rounded-full"></div>
+<div class="h-1 w-full bg-secondary-container rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Main Chart: Soil Moisture Trends -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border border-surface-container mb-lg relative overflow-hidden">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<h3 class="font-title-md text-title-md text-on-background">Soil Moisture %</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Average moisture across sensors</p>
+</div>
+<div class="bg-primary-container/10 text-primary px-2 py-1 rounded-md">
+<span class="font-label-sm text-label-sm font-bold">LIVE</span>
+</div>
+</div>
+<!-- SVG Chart Representation -->
+<div class="h-48 w-full relative mb-md">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 120">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0d631b" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#0d631b" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#ebefe5" stroke-dasharray="4" stroke-width="1" x1="0" x2="400" y1="30" y2="30"></line>
+<line stroke="#ebefe5" stroke-dasharray="4" stroke-width="1" x1="0" x2="400" y1="60" y2="60"></line>
+<line stroke="#ebefe5" stroke-dasharray="4" stroke-width="1" x1="0" x2="400" y1="90" y2="90"></line>
+<!-- Area -->
+<path d="M0,80 Q50,40 100,60 T200,30 T300,70 T400,50 L400,120 L0,120 Z" fill="url(#chartGradient)"></path>
+<!-- Path -->
+<path d="M0,80 Q50,40 100,60 T200,30 T300,70 T400,50" fill="none" stroke="#0d631b" stroke-linecap="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle cx="200" cy="30" fill="#ffffff" r="4" stroke="#0d631b" stroke-width="2"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="flex justify-between mt-xs px-2">
+<span class="font-label-sm text-[10px] text-on-surface-variant">Mon</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Tue</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Wed</span>
+<span class="font-label-sm text-[10px] font-bold text-primary">Thu</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Fri</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Sat</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Sun</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Target (45%)</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Critical (30%)</span>
+</div>
+</div>
+</div>
+<!-- Water Usage Trends -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border border-surface-container mb-lg">
+<h3 class="font-title-md text-title-md text-on-background mb-base">Water Usage Trends</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">Liters consumed per irrigation cycle</p>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md w-20">Cycle #42</span>
+<div class="flex-1 mx-md h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full w-[85%]"></div>
+</div>
+<span class="font-label-sm text-label-sm font-bold w-12 text-right">850L</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md w-20">Cycle #41</span>
+<div class="flex-1 mx-md h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full w-[60%]"></div>
+</div>
+<span class="font-label-sm text-label-sm font-bold w-12 text-right">600L</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md w-20">Cycle #40</span>
+<div class="flex-1 mx-md h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full w-[95%]"></div>
+</div>
+<span class="font-label-sm text-label-sm font-bold w-12 text-right">950L</span>
+</div>
+</div>
+</div>
+<!-- AI Recommendation Card -->
+<div class="bg-primary-container/5 p-md rounded-xl border border-primary-fixed-dim/30 flex items-start gap-md">
+<div class="p-2 bg-primary-container rounded-lg text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-title-md text-on-primary-fixed-variant">AI Optimization Tip</h4>
+<p class="font-body-md text-on-surface-variant">Reducing early morning irrigation by 5 minutes could save an additional 4% water this week without affecting yield.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 w-full flex justify-around items-center px-4 py-3 bg-surface-container dark:bg-inverse-surface max-w-[768px] mx-auto z-50 rounded-t-xl shadow-lg shadow-[0px_-4px_20px_rgba(0,40,0,0.05)]">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Irrigation -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined">opacity</span>
+<span class="font-label-sm text-label-sm">Irrigation</span>
+</a>
+<!-- Water -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined">water_drop</span>
+<span class="font-label-sm text-label-sm">Water</span>
+</a>
+<!-- Analytics (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+
+<script>
+        // Micro-interactions for toggle buttons
+        const toggleButtons = document.querySelectorAll('.bg-surface-container button');
+        toggleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                toggleButtons.forEach(b => {
+                    b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+    <script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body></html>

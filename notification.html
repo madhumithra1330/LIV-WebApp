@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d631b">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LIV AgriTech - Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Hanken+Grotesk:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffd9e2",
+                        "surface": "#f7fbf0",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#88d982",
+                        "primary-container": "#2e7d32",
+                        "tertiary": "#923357",
+                        "secondary-fixed": "#cee5ff",
+                        "tertiary-fixed-dim": "#ffb1c7",
+                        "alert-warning": "#F57C00",
+                        "surface-background": "#F8FAF9",
+                        "on-tertiary-fixed": "#3f001c",
+                        "surface-container": "#ebefe5",
+                        "on-secondary-fixed-variant": "#004a75",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2d322b",
+                        "alert-critical": "#D32F2F",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#40493d",
+                        "surface-container-highest": "#e0e4da",
+                        "on-background": "#181d17",
+                        "secondary": "#00639a",
+                        "primary": "#0d631b",
+                        "on-primary-container": "#cbffc2",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#002204",
+                        "surface-tint": "#1b6d24",
+                        "earth-dark": "#1B3022",
+                        "on-tertiary-container": "#ffedf0",
+                        "secondary-container": "#51b2fe",
+                        "primary-fixed": "#a3f69c",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e5eadf",
+                        "on-secondary-container": "#00436a",
+                        "on-primary-fixed-variant": "#005312",
+                        "surface-bright": "#f7fbf0",
+                        "on-tertiary-fixed-variant": "#7f2448",
+                        "primary-fixed-dim": "#88d982",
+                        "surface-variant": "#e0e4da",
+                        "background": "#f7fbf0",
+                        "surface-container-low": "#f1f5eb",
+                        "on-surface": "#181d17",
+                        "inverse-on-surface": "#eef2e8",
+                        "outline": "#707a6c",
+                        "on-secondary-fixed": "#001d32",
+                        "tertiary-container": "#b14b6f",
+                        "sky-blue": "#03A9F4",
+                        "outline-variant": "#bfcaba",
+                        "leaf-green": "#76B82A",
+                        "secondary-fixed-dim": "#96ccff",
+                        "surface-dim": "#d7dbd2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "title-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "display-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAF9;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            background-color: #2e7d32;
+            color: #ffffff;
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-on-background">
+<div class="flex justify-between items-center px-container-margin py-md w-full max-w-[768px] mx-auto">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User" class="w-full h-full object-cover" data-alt="A professional headshot of a modern farmer in a light-colored shirt, smiling with confidence. The background is a soft-focus orchard under bright, natural daylight, maintaining a clean and high-contrast light mode aesthetic that blends agricultural heritage with professional modern technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPUTrrguueZW951i92H1zRr9NF2qBEqt-7rpkMwinBBxdDdoB8nMtejwyDk252-YUSzmU7xMF9D6TQsqvpt7-r81kWir1vvYBsVo4kHvpZz6VPjH-Bpk8DqbTnA6hkLCMP8VZehiuyLilplQQRH9fGxeaHl_u_8TOuIvbJ2utp1OqBSr6WxtqD23p9AybA8gMrC425TB0FVZvtfMQhLH6B9cPu8GGdhTGca00KqqupmKGBIRsO9uMHEH5Ak63Jc7Pw_D7HFJ88mqU"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">LIV AgriTech</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed p-2 hover:bg-surface-container-low transition-colors rounded-full" data-icon="sensors">
+                sensors
+            </button>
+</div>
+</header>
+<main class="max-w-[768px] mx-auto px-container-margin mt-lg">
+<!-- Title & Hero Section -->
+<div class="mb-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Notifications</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Stay updated with your farm's vital signs.</p>
+</div>
+<!-- Filter Tabs -->
+<div class="flex gap-sm mb-lg overflow-x-auto scroll-hide pb-2">
+<button class="px-lg py-2 rounded-full border border-outline font-label-sm text-label-sm active-tab transition-all" id="tab-all" onclick="filterAlerts('all')">All</button>
+<button class="px-lg py-2 rounded-full border border-outline font-label-sm text-label-sm text-on-surface-variant bg-surface hover:bg-surface-container transition-all" id="tab-critical" onclick="filterAlerts('critical')">Critical</button>
+<button class="px-lg py-2 rounded-full border border-outline font-label-sm text-label-sm text-on-surface-variant bg-surface hover:bg-surface-container transition-all" id="tab-warning" onclick="filterAlerts('warning')">Warning</button>
+</div>
+<!-- Notification List -->
+<div class="space-y-md" id="notification-container">
+<!-- Critical Notification -->
+<div class="alert-item critical p-md bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border-l-4 border-alert-critical flex gap-md items-start animate-in fade-in slide-in-from-bottom-2 duration-300">
+<div class="p-2 bg-error-container rounded-lg text-alert-critical">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-title-md text-title-md text-alert-critical">Critical Alert</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2m ago</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-sm">Low soil moisture in North Orchard. Immediate action required to prevent crop stress.</p>
+<div class="flex gap-sm">
+<button class="px-md py-1.5 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 transition-opacity">Start Irrigation</button>
+<button class="px-md py-1.5 border border-outline text-on-surface-variant rounded-lg font-label-sm text-label-sm">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Warning Notification -->
+<div class="alert-item warning p-md bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border-l-4 border-alert-warning flex gap-md items-start animate-in fade-in slide-in-from-bottom-2 duration-500">
+<div class="p-2 bg-orange-100 rounded-lg text-alert-warning">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-title-md text-title-md text-alert-warning">System Warning</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">45m ago</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">Main Tank level below 20%. Please check supply lines or scheduled refills.</p>
+</div>
+</div>
+<!-- Info Notification -->
+<div class="alert-item info p-md bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border-l-4 border-primary flex gap-md items-start animate-in fade-in slide-in-from-bottom-2 duration-700">
+<div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-title-md text-title-md text-primary">Task Completed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2h ago</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">Irrigation completed in Zone 1. Total water usage: 450L.</p>
+</div>
+</div>
+<!-- Warning Notification 2 -->
+<div class="alert-item warning p-md bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border-l-4 border-alert-warning flex gap-md items-start">
+<div class="p-2 bg-orange-100 rounded-lg text-alert-warning">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">battery_alert</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-title-md text-title-md text-alert-warning">Sensor Battery</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5h ago</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">Node #42 (East Ridge) reporting low battery (8%). Data accuracy may be affected.</p>
+</div>
+</div>
+<!-- Critical Notification 2 -->
+<div class="alert-item critical p-md bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,40,0,0.05)] border-l-4 border-alert-critical flex gap-md items-start">
+<div class="p-2 bg-error-container rounded-lg text-alert-critical">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leak_add</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-title-md text-title-md text-alert-critical">Potential Leak</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1d ago</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-sm">Unusual water flow detected in Zone 3 between 2 AM and 4 AM. Valve inspection recommended.</p>
+<button class="px-md py-1.5 border border-alert-critical text-alert-critical rounded-lg font-label-sm text-label-sm hover:bg-error-container/20 transition-colors">Inspect Records</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 w-full flex justify-around items-center px-4 py-3 bg-surface-container dark:bg-inverse-surface max-w-[768px] mx-auto z-50 rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined">opacity</span>
+<span class="font-label-sm text-label-sm">Irrigation</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined">water_drop</span>
+<span class="font-label-sm text-label-sm">Water</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        function filterAlerts(type) {
+            const items = document.querySelectorAll('.alert-item');
+            const tabs = document.querySelectorAll('button[id^="tab-"]');
+            
+            // Update Tab Styles
+            tabs.forEach(tab => {
+                tab.classList.remove('active-tab', 'bg-primary', 'text-white');
+                tab.classList.add('bg-surface', 'text-on-surface-variant');
+            });
+            document.getElementById(`tab-${type}`).classList.add('active-tab');
+
+            // Filter logic
+            items.forEach(item => {
+                if (type === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    if (item.classList.contains(type)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Add micro-interactions for button active states
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.95)';
+                el.style.transition = 'transform 100ms';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+    <script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body></html>

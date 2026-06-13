@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d631b">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LIV AgriTech - Irrigation Control</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-fixed": "#ffd9e2",
+                "surface": "#f7fbf0",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#88d982",
+                "primary-container": "#2e7d32",
+                "tertiary": "#923357",
+                "secondary-fixed": "#cee5ff",
+                "tertiary-fixed-dim": "#ffb1c7",
+                "alert-warning": "#F57C00",
+                "surface-background": "#F8FAF9",
+                "on-tertiary-fixed": "#3f001c",
+                "surface-container": "#ebefe5",
+                "on-secondary-fixed-variant": "#004a75",
+                "surface-container-lowest": "#ffffff",
+                "inverse-surface": "#2d322b",
+                "alert-critical": "#D32F2F",
+                "error-container": "#ffdad6",
+                "on-surface-variant": "#40493d",
+                "surface-container-highest": "#e0e4da",
+                "on-background": "#181d17",
+                "secondary": "#00639a",
+                "primary": "#0d631b",
+                "on-primary-container": "#cbffc2",
+                "on-primary": "#ffffff",
+                "error": "#ba1a1a",
+                "on-primary-fixed": "#002204",
+                "surface-tint": "#1b6d24",
+                "earth-dark": "#1B3022",
+                "on-tertiary-container": "#ffedf0",
+                "secondary-container": "#51b2fe",
+                "primary-fixed": "#a3f69c",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff",
+                "on-secondary": "#ffffff",
+                "surface-container-high": "#e5eadf",
+                "on-secondary-container": "#00436a",
+                "on-primary-fixed-variant": "#005312",
+                "surface-bright": "#f7fbf0",
+                "on-tertiary-fixed-variant": "#7f2448",
+                "primary-fixed-dim": "#88d982",
+                "surface-variant": "#e0e4da",
+                "background": "#f7fbf0",
+                "surface-container-low": "#f1f5eb",
+                "on-surface": "#181d17",
+                "inverse-on-surface": "#eef2e8",
+                "outline": "#707a6c",
+                "on-secondary-fixed": "#001d32",
+                "tertiary-container": "#b14b6f",
+                "sky-blue": "#03A9F4",
+                "outline-variant": "#bfcaba",
+                "leaf-green": "#76B82A",
+                "secondary-fixed-dim": "#96ccff",
+                "surface-dim": "#d7dbd2"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "lg": "24px",
+                "xl": "32px",
+                "sm": "8px",
+                "container-margin": "16px",
+                "md": "16px",
+                "xs": "4px",
+                "base": "4px",
+                "gutter": "12px"
+            },
+            "fontFamily": {
+                "body-lg": ["Hanken Grotesk"],
+                "headline-lg": ["Manrope"],
+                "body-md": ["Hanken Grotesk"],
+                "label-sm": ["Hanken Grotesk"],
+                "title-md": ["Manrope"],
+                "headline-lg-mobile": ["Manrope"],
+                "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+      
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        .liquid-fill {
+            transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pulse-primary {
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-background min-h-screen pb-24 font-body-md text-on-background">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-on-background flex justify-between items-center px-container-margin py-md w-full max-w-[768px] mx-auto">
+<div class="flex items-center gap-3">
+<img alt="Profile" class="w-10 h-10 rounded-full" data-alt="A professional close-up of a modern farmer wearing a clean collared shirt, smiling confidently at the camera. The background is a soft-focus lush green field under bright morning sunlight, creating a high-quality light mode aesthetic. The lighting is warm and natural, emphasizing clarity and professionalism in an agricultural technology context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF07VTsVeK9S8RlDlTfzumcdABntvqnnxc_3L8UPAQ1iNutu4Z9QZTDVpkPsPTRyPvmvGMFgl-UoRyFW7B8LBTEKqenxFqMkEfJF-f7wNGmZXv6toD8NcppfA3JFf65rfGHPdXC0GcN9fzpO7DdpUxFVlf5IYD7EC_W3g3l8YwszSIyaASqGouXEzt3uTO02IWILrEop0KCll0hFHGeMyvo4HCTw9IIDPpP1hQNz089rIXtHgX4JjCMOqctS4xXnPkRz2Llfkfbaw"/>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">LIV AgriTech</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed p-2 hover:bg-surface-container-low transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+</button>
+</header>
+<main class="max-w-[768px] mx-auto px-container-margin mt-4 flex flex-col gap-md">
+<!-- Quick Status Overview Bento -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Soil Moisture Card -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_-4px_20px_rgba(0,40,0,0.05)] border border-surface-container-highest flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-2" data-icon="opacity">opacity</span>
+<p class="font-label-sm text-on-surface-variant">Soil Moisture</p>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">38%</h2>
+<p class="font-label-sm text-alert-warning flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span> Low
+                    </p>
+</div>
+</div>
+<!-- Pump Status Card -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_-4px_20px_rgba(0,40,0,0.05)] border border-surface-container-highest flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="water_pump">water_pump</span>
+<p class="font-label-sm text-on-surface-variant">Pump Status</p>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Idle</h2>
+<p class="font-label-sm text-on-surface-variant">Ready to start</p>
+</div>
+</div>
+</div>
+<!-- Irrigation Control Console -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_-4px_20px_rgba(0,40,0,0.05)] border border-surface-container-highest">
+<div class="flex flex-col items-center gap-xl text-center">
+<div class="w-full text-left">
+<label class="font-title-md text-on-surface mb-2 block">Control Panel</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border-none rounded-xl px-lg py-md font-body-lg text-on-surface focus:ring-2 focus:ring-primary/20">
+<option>North Orchard (Zone 1)</option>
+<option>South Vineyard (Zone 2)</option>
+<option>Main Pasture (Zone 3)</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Main Action Button -->
+<div class="relative group">
+<button class="w-48 h-48 rounded-full border-8 border-surface-container-high bg-white flex flex-col items-center justify-center gap-2 shadow-lg active:scale-95 transition-all duration-300" id="toggleIrrigation">
+<span class="material-symbols-outlined text-[48px] text-primary" data-icon="water_drop" id="btnIcon">water_drop</span>
+<span class="font-title-md text-primary font-bold" id="btnText">Start<br/>Irrigation</span>
+</button>
+<!-- Visual feedback ring (hidden by default) -->
+<div class="absolute inset-0 rounded-full border-4 border-primary opacity-0 pointer-events-none transition-opacity duration-300" id="activeRing"></div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="font-body-md text-on-surface-variant">Estimated duration: <span class="font-bold text-on-surface">25 mins</span></p>
+<p class="font-label-sm text-outline">Target Moisture: 65%</p>
+</div>
+</div>
+</section>
+<!-- Recent Activity List -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_-4px_20px_rgba(0,40,0,0.05)] border border-surface-container-highest overflow-hidden">
+<div class="px-md py-4 border-b border-surface-container-highest flex justify-between items-center">
+<h3 class="font-title-md text-on-surface">Recent Activity</h3>
+<span class="material-symbols-outlined text-outline" data-icon="history">history</span>
+</div>
+<div class="divide-y divide-surface-container-highest">
+<div class="px-md py-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Zone 1 Complete</p>
+<p class="font-label-sm text-on-surface-variant">Today, 06:15 AM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-md text-primary font-bold">+12%</p>
+<p class="font-label-sm text-outline">450 Gal</p>
+</div>
+</div>
+<div class="px-md py-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Zone 2 Complete</p>
+<p class="font-label-sm text-on-surface-variant">Yesterday, 08:30 PM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-md text-primary font-bold">+15%</p>
+<p class="font-label-sm text-outline">620 Gal</p>
+</div>
+</div>
+<div class="px-md py-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Zone 1 Complete</p>
+<p class="font-label-sm text-on-surface-variant">Yesterday, 05:45 AM</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-md text-primary font-bold">+10%</p>
+<p class="font-label-sm text-outline">380 Gal</p>
+</div>
+</div>
+</div>
+<button class="w-full py-4 text-primary font-title-md hover:bg-surface-container-low transition-colors">
+                View Full Log
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 w-full z-50 rounded-t-xl shadow-lg bg-surface-container dark:bg-inverse-surface max-w-[768px] mx-auto flex justify-around items-center px-4 py-3">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="opacity" style="font-variation-settings: 'FILL' 1;">opacity</span>
+<span class="font-label-sm text-label-sm mt-1">Irrigation</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+<span class="font-label-sm text-label-sm mt-1">Water</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-sm text-label-sm mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('toggleIrrigation');
+            const icon = document.getElementById('btnIcon');
+            const text = document.getElementById('btnText');
+            const ring = document.getElementById('activeRing');
+            let isActive = false;
+
+            btn.addEventListener('click', () => {
+                isActive = !isActive;
+                
+                if (isActive) {
+                    btn.classList.add('bg-primary-container', 'border-primary-fixed');
+                    btn.classList.remove('bg-white');
+                    icon.classList.add('text-on-primary-container');
+                    icon.classList.remove('text-primary');
+                    text.classList.add('text-on-primary-container');
+                    text.classList.remove('text-primary');
+                    text.innerHTML = 'Stop<br>Irrigation';
+                    ring.classList.remove('opacity-0');
+                    ring.classList.add('pulse-primary');
+                } else {
+                    btn.classList.remove('bg-primary-container', 'border-primary-fixed');
+                    btn.classList.add('bg-white');
+                    icon.classList.remove('text-on-primary-container');
+                    icon.classList.add('text-primary');
+                    text.classList.remove('text-on-primary-container');
+                    text.classList.add('text-primary');
+                    text.innerHTML = 'Start<br>Irrigation';
+                    ring.classList.add('opacity-0');
+                    ring.classList.remove('pulse-primary');
+                }
+            });
+        });
+    </script>
+    <script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body></html>

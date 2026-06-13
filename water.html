@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d631b">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LIV AgriTech - Water Management</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffd9e2",
+                    "surface": "#f7fbf0",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#88d982",
+                    "primary-container": "#2e7d32",
+                    "tertiary": "#923357",
+                    "secondary-fixed": "#cee5ff",
+                    "tertiary-fixed-dim": "#ffb1c7",
+                    "alert-warning": "#F57C00",
+                    "surface-background": "#F8FAF9",
+                    "on-tertiary-fixed": "#3f001c",
+                    "surface-container": "#ebefe5",
+                    "on-secondary-fixed-variant": "#004a75",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#2d322b",
+                    "alert-critical": "#D32F2F",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#40493d",
+                    "surface-container-highest": "#e0e4da",
+                    "on-background": "#181d17",
+                    "secondary": "#00639a",
+                    "primary": "#0d631b",
+                    "on-primary-container": "#cbffc2",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#002204",
+                    "surface-tint": "#1b6d24",
+                    "earth-dark": "#1B3022",
+                    "on-tertiary-container": "#ffedf0",
+                    "secondary-container": "#51b2fe",
+                    "primary-fixed": "#a3f69c",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e5eadf",
+                    "on-secondary-container": "#00436a",
+                    "on-primary-fixed-variant": "#005312",
+                    "surface-bright": "#f7fbf0",
+                    "on-tertiary-fixed-variant": "#7f2448",
+                    "primary-fixed-dim": "#88d982",
+                    "surface-variant": "#e0e4da",
+                    "background": "#f7fbf0",
+                    "surface-container-low": "#f1f5eb",
+                    "on-surface": "#181d17",
+                    "inverse-on-surface": "#eef2e8",
+                    "outline": "#707a6c",
+                    "on-secondary-fixed": "#001d32",
+                    "tertiary-container": "#b14b6f",
+                    "sky-blue": "#03A9F4",
+                    "outline-variant": "#bfcaba",
+                    "leaf-green": "#76B82A",
+                    "secondary-fixed-dim": "#96ccff",
+                    "surface-dim": "#d7dbd2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "container-margin": "16px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "gutter": "12px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Manrope"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "title-md": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "display-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .water-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(3,169,244,0.4) 0%, rgba(3,169,244,0.1) 100%);
+            animation: wave 4s infinite linear;
+            transform-origin: bottom center;
+        }
+        @keyframes wave {
+            0% { transform: translateX(0) scaleY(1); }
+            50% { transform: translateX(-25%) scaleY(1.05); }
+            100% { transform: translateX(-50%) scaleY(1); }
+        }
+        .bento-card {
+            box-shadow: 0px 4px 20px rgba(0, 40, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bento-card:active {
+            transform: scale(0.98);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-background text-on-background font-body-lg min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-on-background">
+<div class="flex justify-between items-center px-container-margin py-md w-full max-w-[768px] mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS_78WyO0E_okvWq3tFYK2x1Ii50t7naK8RVtpDXLM_GG-LYg6FdPSU4a71Dj9ckAPKgKyN6Vf6ddVERORiB2Bc9Mazr6xkwJbkKBaj0kTpCQrM-nD9Wfq-VEH9V_R44MhbnpIpu7fJrN9aImLKuZ0KVbIErVJ163AdWVa-cfCHWnlzVPenvdBA4emF4b5xAvrWh_9zrcn6gb0kmrd8ELtr8L5bWvTInsYczAUPYRdfY3Zr_IWDEwLtSpNHXBW9HnKXpw4qevg19E"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">LIV AgriTech</h1>
+</div>
+<div class="p-2 rounded-full hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="sensors">sensors</span>
+</div>
+</div>
+</header>
+<main class="max-w-[768px] mx-auto px-container-margin pt-md">
+<!-- Page Title -->
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Water Management</h2>
+<p class="font-body-md text-on-surface-variant">Real-time status of your agricultural water assets.</p>
+</div>
+<!-- Level Indicators (Asymmetric Bento Grid) -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md mb-lg">
+<!-- Rainwater Tank (85%) -->
+<div class="col-span-1 bento-card bg-surface-container-lowest rounded-xl p-md flex flex-col h-64 relative overflow-hidden">
+<div class="z-10 flex flex-col h-full">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary" data-icon="water_drop">water_drop</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-secondary-fixed text-on-secondary-fixed rounded-full">85%</span>
+</div>
+<div class="mt-auto">
+<p class="font-title-md text-title-md">Rainwater Tank</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">4,250 Liters</p>
+</div>
+</div>
+<!-- Animated Water Level -->
+<div class="water-wave" style="height: 85%;"></div>
+</div>
+<!-- Farm Pond (60%) -->
+<div class="col-span-1 bento-card bg-surface-container-lowest rounded-xl p-md flex flex-col h-64 relative overflow-hidden">
+<div class="z-10 flex flex-col h-full">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" data-icon="pool">pool</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-primary-fixed text-on-primary-fixed rounded-full">60%</span>
+</div>
+<div class="mt-auto">
+<p class="font-title-md text-title-md">Farm Pond</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Capacity High</p>
+</div>
+</div>
+<!-- Animated Water Level -->
+<div class="water-wave bg-sky-blue/20" style="height: 60%; background: linear-gradient(0deg, rgba(13, 99, 27, 0.2) 0%, rgba(13, 99, 27, 0.05) 100%);"></div>
+</div>
+<!-- Borewell (Status) -->
+<div class="col-span-2 md:col-span-1 bento-card bg-surface-container-lowest rounded-xl p-md flex flex-col justify-between h-48 md:h-64">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-alert-warning" data-icon="valve">valve</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high text-on-surface rounded-full">Normal</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md">Borewell 01</h3>
+<div class="flex items-center gap-2 mt-2">
+<div class="h-2 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-leaf-green w-3/4"></div>
+</div>
+<span class="font-label-sm text-label-sm">Active</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Current draw: 12L/min</p>
+</div>
+</div>
+</div>
+<!-- Water Usage Stats & Conservation Score -->
+<div class="flex flex-col gap-md mb-lg">
+<!-- Statistics Card -->
+<div class="bento-card bg-white rounded-xl p-lg">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center gap-3">
+<div class="p-3 bg-secondary-container rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="leaderboard">leaderboard</span>
+</div>
+<h3 class="font-title-md text-title-md">Water Usage Statistics</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<div class="p-md rounded-xl bg-surface-container-low">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Today</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-primary">1,240 L</p>
+</div>
+<div class="p-md rounded-xl bg-surface-container-low">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Yesterday</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-outline">1,480 L</p>
+</div>
+</div>
+<!-- Conservation Score Overlay -->
+<div class="mt-lg p-lg bg-primary/5 rounded-2xl border border-primary/10 flex items-center justify-between">
+<div>
+<p class="font-title-md text-title-md text-primary">Conservation Score</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Top 8% of local farms</p>
+</div>
+<div class="relative w-20 h-20 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-dasharray="213.6" stroke-dashoffset="17" stroke-width="6"></circle>
+</svg>
+<span class="absolute font-bold text-title-md">92</span>
+</div>
+</div>
+</div>
+<!-- Prioritized Source List -->
+<div class="bento-card bg-white rounded-xl p-lg">
+<h3 class="font-title-md text-title-md mb-md">Smart Sourcing Priority</h3>
+<div class="space-y-sm">
+<!-- Source 1 -->
+<div class="flex items-center gap-md p-md rounded-xl bg-primary-container/10 border border-primary-container/20">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-label-sm">1</div>
+<div class="flex-1">
+<p class="font-body-lg text-body-lg font-bold">Rainwater Tank</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Eco-Friendly &amp; Free</p>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Source 2 -->
+<div class="flex items-center gap-md p-md rounded-xl bg-surface-container-low">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant font-bold text-label-sm">2</div>
+<div class="flex-1">
+<p class="font-body-lg text-body-lg">Farm Pond</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Surface Collection</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<!-- Source 3 -->
+<div class="flex items-center gap-md p-md rounded-xl bg-surface-container-low opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant font-bold text-label-sm">3</div>
+<div class="flex-1">
+<p class="font-body-lg text-body-lg">Borewell</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Groundwater Reserve</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Visual Hero Illustration -->
+<div class="w-full h-48 rounded-3xl overflow-hidden relative mb-xl">
+<img alt="Agricultural Water Management" class="w-full h-full object-cover" data-alt="A cinematic, wide-angle shot of a modern agricultural field during the golden hour, featuring a pristine irrigation system spraying a fine mist of water over lush green crops. The lighting is soft and warm, highlighting the vibrant greens and the crystal-clear water droplets. In the background, professional IoT sensors are mounted on sleek poles, embodying a high-tech farming aesthetic. The overall mood is peaceful, professional, and sustainable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq9kmoAxQjwsX2aruFtq5bP5BRlA3V_o5p-H-ilEpVVZfm9S_GUjgCy-SsZKABVK_DmWYNOYf3Mo0KGBRuG-vU84XlReHdxD8olrTp7V5dIpdu8LqMPVQ2ixH5PyFGSHMHwczvESSlh05BCG2QDUK47MAu6_Z9AKcRXQbG9OVGhlp0zflQ5aaXtVqDhaUSVWl3fWZk85k9eKbcBDD7xF03M77-3yztqnD-qFqi5Y9m36EonfWZubmVG5EGikEqvJdveEqpi5qfTTA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-earth-dark/60 to-transparent flex flex-col justify-end p-lg">
+<p class="text-white font-headline-lg-mobile text-headline-lg-mobile">Optimal Hydration</p>
+<p class="text-white/80 font-body-md text-body-md">Your sensors are predicting no need for Borewell draw for the next 48 hours.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 right-0 w-full flex justify-around items-center px-4 py-3 bg-surface-container dark:bg-inverse-surface max-w-[768px] mx-auto z-50 rounded-t-xl shadow-lg shadow-[0px_-4px_20px_rgba(0,40,0,0.05)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all p-2 rounded-xl">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all p-2 rounded-xl">
+<span class="material-symbols-outlined" data-icon="opacity">opacity</span>
+<span class="font-label-sm text-label-sm mt-1">Irrigation</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-6 py-2">
+<span class="material-symbols-outlined" data-icon="water_drop" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="font-label-sm text-label-sm">Water</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all p-2 rounded-xl">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-sm text-label-sm mt-1">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all p-2 rounded-xl">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple touch feedback
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.style.opacity = '0.8';
+            });
+            card.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+    </script>
+    <script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body></html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d631b">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verify Phone Number - LIV AgriTech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#eef2e8",
+                      "outline": "#707a6c",
+                      "alert-warning": "#F57C00",
+                      "surface-container-low": "#f1f5eb",
+                      "tertiary-container": "#b14b6f",
+                      "on-primary-container": "#cbffc2",
+                      "surface-dim": "#d7dbd2",
+                      "inverse-primary": "#88d982",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f7fbf0",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#005312",
+                      "inverse-surface": "#2d322b",
+                      "on-background": "#181d17",
+                      "tertiary-fixed": "#ffd9e2",
+                      "on-tertiary-container": "#ffedf0",
+                      "earth-dark": "#1B3022",
+                      "primary": "#0d631b",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#ebefe5",
+                      "primary-container": "#2e7d32",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#51b2fe",
+                      "background": "#f7fbf0",
+                      "primary-fixed-dim": "#88d982",
+                      "outline-variant": "#bfcaba",
+                      "surface-container-highest": "#e0e4da",
+                      "surface": "#f7fbf0",
+                      "secondary-fixed": "#cee5ff",
+                      "secondary-fixed-dim": "#96ccff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#3f001c",
+                      "on-secondary-container": "#00436a",
+                      "tertiary-fixed-dim": "#ffb1c7",
+                      "surface-variant": "#e0e4da",
+                      "on-secondary-fixed": "#001d32",
+                      "primary-fixed": "#a3f69c",
+                      "sky-blue": "#03A9F4",
+                      "leaf-green": "#76B82A",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#004a75",
+                      "surface-tint": "#1b6d24",
+                      "surface-background": "#F8FAF9",
+                      "on-error": "#ffffff",
+                      "secondary": "#00639a",
+                      "on-surface-variant": "#40493d",
+                      "on-tertiary-fixed-variant": "#7f2448",
+                      "alert-critical": "#D32F2F",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#002204",
+                      "tertiary": "#923357",
+                      "surface-container-high": "#e5eadf",
+                      "on-surface": "#181d17"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "container-margin": "16px",
+                      "gutter": "12px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Manrope"],
+                      "title-md": ["Manrope"],
+                      "body-md": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "label-sm": ["Hanken Grotesk"],
+                      "headline-lg": ["Manrope"],
+                      "display-lg": ["Manrope"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .otp-input:focus {
+            border-color: #0d631b;
+            box-shadow: 0 0 0 2px rgba(13, 99, 27, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col items-center">
+<!-- Top Navigation Bar -->
+<header class="w-full max-w-[768px] flex items-center px-container-margin py-md bg-surface sticky top-0 z-10">
+<button aria-label="Go Back" class="p-sm -ml-sm rounded-full hover:bg-surface-variant/50 transition-colors" onclick="window.history.back()">
+<span class="material-symbols-outlined text-on-surface text-[24px]">arrow_back</span>
+</button>
+<div class="ml-auto">
+<img alt="LIV AgriTech" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9XFfV236WSDe2QhHGXtIFbOJwm37mm89QFwRfU5hA5UtOt2HZo4NYigG-rfCEJJ2RtmosvdxQ1IkdiJ51h2WRY5WY2mHG88VEAqh-6aM3b0YqiEb0qoKhSboI4Mfq8KJQIaa1mtAjLHdp79RHfQ4u4CYuIWbM8JvgYpt8H8zcF2q2-btGCLF7qUeG7Uj0p-NZ_tF7dPEMR5NlX8YLiuuOyn4WuRLPfgTzOsCHr7XK9gfpj1ghCPUaM-UgZ3HfDsf_0GG35iEUwRQ"/>
+</div>
+</header>
+<main class="w-full max-w-[768px] px-container-margin flex-grow flex flex-col pt-xl">
+<!-- Brand Narrative -->
+<section class="mb-xl">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-sm">Verify Phone Number</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+             Enter the 6-digit code sent to <span class="text-on-surface font-bold">your registered number</span>
+             <p class="text-primary font-bold mt-2">
+    Demo OTP: 123456
+</p>
+</p>
+</section>
+<!-- OTP Input Grid -->
+<section class="flex flex-col gap-lg items-center">
+<div class="grid grid-cols-6 gap-sm w-full">
+<!-- Digit Inputs -->
+<input autofocus="" class="otp-input w-full aspect-square text-center text-[24px] font-bold bg-surface-container-lowest border-2 border-outline-variant rounded-xl transition-all focus:outline-none" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-full aspect-square text-center text-[24px] font-bold bg-surface-container-lowest border-2 border-outline-variant rounded-xl transition-all focus:outline-none" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-full aspect-square text-center text-[24px] font-bold bg-surface-container-lowest border-2 border-outline-variant rounded-xl transition-all focus:outline-none" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-full aspect-square text-center text-[24px] font-bold bg-surface-container-lowest border-2 border-outline-variant rounded-xl transition-all focus:outline-none" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-full aspect-square text-center text-[24px] font-bold bg-surface-container-lowest border-2 border-outline-variant rounded-xl transition-all focus:outline-none" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-full aspect-square text-center text-[24px] font-bold bg-surface-container-lowest border-2 border-outline-variant rounded-xl transition-all focus:outline-none" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+</div>
+<!-- Action Button -->
+<button onclick="verifyOTP()" class="w-full h-[56px] bg-primary text-on-primary rounded-xl font-bold text-body-lg shadow-lg active:scale-95 transition-all flex items-center justify-center gap-sm">
+                Verify &amp; Proceed
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</section>
+<!-- Resend Section -->
+<footer class="mt-xl text-center pb-xl">
+<p class="font-body-md text-on-surface-variant" id="timer-text">
+                Resend code in <span class="text-primary font-bold" id="timer-countdown">30</span> seconds
+            </p>
+<button class="hidden font-body-md text-primary font-bold hover:underline decoration-leaf-green transition-all" id="resend-btn">
+                Resend Code
+            </button>
+</footer>
+<!-- Decorative Illustration Area (Subtle) -->
+<div class="mt-auto opacity-10 flex justify-center py-xl">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'wght' 100;">verified_user</span>
+</div>
+</main>
+<script>
+    // OTP Auto-focus logic
+    const inputs = document.querySelectorAll('.otp-input');
+
+    inputs.forEach((input, index) => {
+
+        input.addEventListener('input', (e) => {
+
+            if (e.target.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+
+        });
+
+        input.addEventListener('keydown', (e) => {
+
+            if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                inputs[index - 1].focus();
+            }
+
+        });
+
+    });
+
+    // Countdown Timer Logic
+    let timeLeft = 30;
+
+    const countdownElement = document.getElementById('timer-countdown');
+    const timerText = document.getElementById('timer-text');
+    const resendBtn = document.getElementById('resend-btn');
+
+    const timerInterval = setInterval(() => {
+
+        timeLeft--;
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            timerText.classList.add('hidden');
+            resendBtn.classList.remove('hidden');
+
+        } else {
+
+            countdownElement.textContent = timeLeft;
+
+        }
+
+    }, 1000);
+
+    resendBtn.addEventListener('click', () => {
+
+        alert("Demo OTP is 123456");
+
+        timeLeft = 30;
+
+        timerText.classList.remove('hidden');
+        resendBtn.classList.add('hidden');
+
+    });
+
+    function verifyOTP() {
+
+        let otp = "";
+
+        inputs.forEach(input => {
+            otp += input.value;
+        });
+
+        if (otp === "123456") {
+
+            localStorage.setItem("loggedIn", "true");
+
+            alert("Login Successful");
+
+            window.location.href = "dashboard.html";
+
+        } else {
+
+            alert("Invalid OTP. Use 123456");
+
+        }
+
+    }
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
